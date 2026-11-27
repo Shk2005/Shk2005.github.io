@@ -1,0 +1,24 @@
+{
+  "name": "srinath-flagship-v3",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4175 --strictPort"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/instrument-serif": "^5.2.5",
+    "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "gsap": "^3.12.7",
+    "lenis": "^1.2.3",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.3"
+  }
+}

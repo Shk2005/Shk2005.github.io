@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 1078" fill="none" role="img" aria-label="Srinath folded S ribbon emblem">
+  <defs>
+    <linearGradient id="s-top-front" x1="0" y1="274" x2="454" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00829A" />
+      <stop offset="100%" stop-color="#056E82" />
+    </linearGradient>
+    <linearGradient id="s-top-back" x1="454" y1="0" x2="290" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2028" />
+      <stop offset="100%" stop-color="#22313A" />
+    </linearGradient>
+    <linearGradient id="s-mid-bar" x1="0" y1="360" x2="686" y2="660" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0094AD" />
+      <stop offset="58%" stop-color="#007D92" />
+      <stop offset="100%" stop-color="#065B6C" />
+    </linearGradient>
+    <linearGradient id="s-bot-leg" x1="590" y1="730" x2="90" y2="1060" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A2229" />
+      <stop offset="100%" stop-color="#111519" />
+    </linearGradient>
+  </defs>
+  <!-- Bottom obsidian fold -->
+  <polygon points="366,646 686,754 228,1078 56,1078 40,926" fill="url(#s-bot-leg)" />
+  <!-- Top dark recessed back fold -->
+  <polygon points="454,0 634,0 653,136 349,392 192,340" fill="url(#s-top-back)" />
+  <!-- Top front teal wing -->
+  <polygon points="0,274 454,0 192,340" fill="url(#s-top-front)" />
+  <!-- Central Signal Teal bridge -->
+  <polygon points="0,274 686,502 686,754 0,526" fill="url(#s-mid-bar)" />
+  <!-- Subtle right facet fold shading on central bridge -->
+  <polygon points="560,460 686,502 686,754 366,646" fill="#044C5B" fill-opacity="0.28" />
+</svg>
