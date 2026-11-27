@@ -402,7 +402,16 @@ export const AGENSI_SKILLS: CreatorSkill[] = [
 /**
  * Drop newly shipped original public repositories here without editing layout files.
  */
-export const ADDITIONAL_REPOS: AdditionalRepoSlot[] = [];
+export const ADDITIONAL_REPOS: AdditionalRepoSlot[] = [
+  {
+    id: 'code-motion-studio',
+    name: 'Code Motion Studio',
+    summary:
+      'Deterministic 60fps HTML-to-MP4 agent skill with storyboard approval sheets, browser scrubbing, 2-second safe-zone proof sheets, and multi-worker broadcast rendering.',
+    proof: '1080x1920 @ 60fps · yuv420p · bt709 · faststart',
+    href: 'https://github.com/Shk2005/code-motion-studio',
+  },
+];
 
 export const SOCIAL_CHANNELS: SocialChannel[] = [
   {
