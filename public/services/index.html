@@ -6,7 +6,7 @@
     <title>Srinath Nanda Kumar | AI Systems, Workflow Templates, and Crawlability Audits</title>
     <meta
       name="description"
-      content="Srinath Nanda Kumar is an independent sole trader in Navi Mumbai, India building downloadable AI agent skills, video QA utilities, n8n workflow templates, and technical website crawlability audits."
+      content="Srinath Nanda Kumar is an independent sole trader in Navi Mumbai, India building downloadable AI agent skills, local video QA utilities, n8n workflow templates, and technical website crawlability audits."
     />
     <meta property="og:title" content="Srinath Nanda Kumar | AI Systems, Workflow Templates, and Crawlability Audits" />
     <meta
@@ -18,6 +18,12 @@
     <link rel="canonical" href="https://shk2005.github.io/services/" />
     <meta name="theme-color" content="#F5F2EB" />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -44,15 +50,39 @@
       :root {
         --bg-alabaster: #f5f2eb;
         --bg-paper: #fdfcf9;
+        --bg-obsidian: #0b0f14;
+        --bg-obsidian-elevated: #121820;
+
         --ink-primary: #15171a;
-        --ink-secondary: #5a564f;
+        --ink-secondary: #5e5a53;
+        --ink-light-primary: #f2f4f7;
+        --ink-light-secondary: #9aa7b4;
+
         --accent-teal: #007d92;
+        --accent-teal-dark: #37cce3;
         --accent-pine: #1b6e53;
+        --accent-pine-dark: #2cc896;
+        --accent-rust-dark: #d4584a;
+
         --rule-light: rgba(21, 23, 26, 0.12);
-        --rule-strong: rgba(21, 23, 26, 0.22);
-        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-        --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --rule-light-strong: rgba(21, 23, 26, 0.24);
+        --rule-dark: rgba(242, 244, 247, 0.12);
+        --rule-dark-strong: rgba(242, 244, 247, 0.22);
+
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 14px;
+
+        --shadow-plate: 0 1px 2px rgba(21, 23, 26, 0.05), 0 22px 44px -22px rgba(21, 23, 26, 0.16);
+        --shadow-obsidian: 0 2px 6px rgba(0, 0, 0, 0.36), 0 32px 68px -24px rgba(0, 0, 0, 0.7);
+
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-serif: 'Instrument Serif', Georgia, serif;
+        --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        --container-max: 1280px;
+        --gutter: clamp(20px, 4vw, 56px);
+        --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       *,
@@ -65,7 +95,10 @@
         background: var(--bg-alabaster);
         color: var(--ink-primary);
         font-family: var(--font-sans);
+        scroll-behavior: smooth;
+        overflow-x: clip;
         -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
       }
 
@@ -74,461 +107,2333 @@
         min-height: 100vh;
         background: var(--bg-alabaster);
         color: var(--ink-primary);
-        line-height: 1.6;
-        font-size: 16px;
+        overflow-x: clip;
+        line-height: 1.55;
       }
 
       a {
-        color: var(--accent-teal);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        text-decoration-thickness: 1px;
-      }
-
-      a:hover {
-        color: var(--ink-primary);
-      }
-
-      a:focus-visible {
-        outline: 2px solid var(--accent-teal);
-        outline-offset: 2px;
-      }
-
-      .page {
-        max-width: 920px;
-        margin: 0 auto;
-        padding: 40px 24px 64px;
-      }
-
-      .topbar {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid var(--rule-light);
-        font-family: var(--font-mono);
-        font-size: 13px;
-        color: var(--ink-secondary);
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        color: var(--ink-primary);
-        font-weight: 600;
+        color: inherit;
         text-decoration: none;
       }
 
-      .brand img {
+      button {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent-teal);
+        outline-offset: 3px;
+      }
+
+      /* Tactile 2.5% Editorial Paper Grain */
+      .paper-grain {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        pointer-events: none;
+        opacity: 0.025;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 180px 180px;
+      }
+
+      /* Subtle Desktop Pointer Reticle */
+      .pointer-reticle {
+        position: fixed;
+        top: 0;
+        left: 0;
         width: 22px;
         height: 22px;
-        display: block;
+        margin-left: -11px;
+        margin-top: -11px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 125, 146, 0.44);
+        pointer-events: none;
+        z-index: 80;
+        opacity: 0;
+        transform: translate3d(-100px, -100px, 0);
+        transition:
+          width 180ms var(--ease-editorial),
+          height 180ms var(--ease-editorial),
+          margin 180ms var(--ease-editorial),
+          border-color 180ms var(--ease-editorial),
+          background-color 180ms var(--ease-editorial),
+          opacity 240ms;
       }
 
-      .hero {
-        padding: 44px 0 36px;
-        border-bottom: 1px solid var(--rule-light);
+      .pointer-reticle.is-visible {
+        opacity: 1;
       }
 
-      .eyebrow {
-        margin: 0 0 12px;
-        font-family: var(--font-mono);
-        font-size: 12px;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--accent-pine);
+      .pointer-reticle.is-interactive {
+        width: 36px;
+        height: 36px;
+        margin-left: -18px;
+        margin-top: -18px;
+        border-color: var(--accent-teal);
+        background: rgba(0, 125, 146, 0.07);
       }
 
-      h1 {
-        margin: 0 0 16px;
-        font-family: var(--font-serif);
-        font-weight: 400;
-        font-size: clamp(38px, 6vw, 56px);
-        line-height: 1.06;
-        letter-spacing: -0.01em;
+      @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+        .pointer-reticle {
+          display: none;
+        }
       }
 
-      .lead {
-        margin: 0 0 28px;
-        max-width: 72ch;
-        font-size: 18px;
-        color: var(--ink-secondary);
+      /* ==========================================================================
+         Adaptive Frosted Header (Switches cleanly between Alabaster & Obsidian)
+         ========================================================================== */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        padding: 15px var(--gutter);
+        border-bottom: 1px solid transparent;
+        transition:
+          background-color 260ms var(--ease-editorial),
+          border-color 260ms var(--ease-editorial),
+          color 260ms var(--ease-editorial);
       }
 
-      .meta-grid {
+      .site-header.is-scrolled {
+        background: rgba(245, 242, 235, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom-color: var(--rule-light);
+      }
+
+      .site-header.is-dark.is-scrolled {
+        background: rgba(11, 15, 20, 0.88);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom-color: var(--rule-dark);
+      }
+
+      .site-header__inner {
+        max-width: var(--container-max);
+        margin: 0 auto;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-        gap: 14px;
-        margin: 0;
-        padding: 18px 20px;
-        background: var(--bg-paper);
-        border: 1px solid var(--rule-light);
-        border-radius: 12px;
-      }
-
-      .meta-item dt {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--ink-secondary);
-        margin-bottom: 4px;
-      }
-
-      .meta-item dd {
-        margin: 0;
-        font-size: 14px;
-        font-weight: 500;
-        color: var(--ink-primary);
-        word-break: break-word;
-      }
-
-      section {
-        padding: 36px 0;
-        border-bottom: 1px solid var(--rule-light);
-      }
-
-      h2 {
-        margin: 0 0 14px;
-        font-size: 22px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-      }
-
-      .section-intro {
-        margin: 0 0 22px;
-        max-width: 74ch;
-        color: var(--ink-secondary);
-      }
-
-      .cards {
-        display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
         gap: 16px;
       }
 
-      .card {
-        padding: 24px;
-        background: var(--bg-paper);
-        border: 1px solid var(--rule-light);
-        border-radius: 12px;
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        justify-self: start;
       }
 
-      .card-head {
+      .brand-lockup__mark {
+        width: 20px;
+        height: 31px;
+        display: block;
+      }
+
+      .brand-lockup__wordmark {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--ink-primary);
+        transition: color 220ms var(--ease-editorial);
+      }
+
+      .site-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .site-nav__link {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        position: relative;
+        padding: 4px 0;
+        transition: color 200ms var(--ease-editorial);
+      }
+
+      .site-nav__link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: var(--accent-teal);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 220ms var(--ease-editorial);
+      }
+
+      .site-nav__link:hover {
+        color: var(--ink-primary);
+      }
+
+      .site-nav__link:hover::after {
+        transform: scaleX(1);
+      }
+
+      .header-controls {
+        display: inline-flex;
+        align-items: center;
+        justify-self: end;
+        gap: 14px;
+      }
+
+      .live-clock {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hdr-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--ink-primary);
+        background: var(--ink-primary);
+        color: var(--bg-paper);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition:
+          background-color 200ms var(--ease-editorial),
+          border-color 200ms var(--ease-editorial),
+          color 200ms var(--ease-editorial),
+          transform 200ms var(--ease-editorial);
+      }
+
+      .hdr-cta:hover {
+        background: var(--accent-teal);
+        border-color: var(--accent-teal);
+        transform: translateY(-1px);
+      }
+
+      .site-header.is-dark .brand-lockup__wordmark {
+        color: var(--ink-light-primary);
+      }
+
+      .site-header.is-dark .site-nav__link,
+      .site-header.is-dark .live-clock {
+        color: var(--ink-light-secondary);
+      }
+
+      .site-header.is-dark .site-nav__link:hover {
+        color: var(--ink-light-primary);
+      }
+
+      .site-header.is-dark .site-nav__link::after {
+        background: var(--accent-teal-dark);
+      }
+
+      .site-header.is-dark .hdr-cta {
+        background: var(--accent-teal-dark);
+        border-color: var(--accent-teal-dark);
+        color: var(--bg-obsidian);
+      }
+
+      .site-header.is-dark .hdr-cta:hover {
+        background: #6be0f2;
+        border-color: #6be0f2;
+      }
+
+      .scroll-progress-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: var(--accent-teal);
+        transform-origin: left center;
+        transform: scaleX(0);
+        pointer-events: none;
+        transition: background-color 260ms var(--ease-editorial);
+      }
+
+      .site-header.is-dark .scroll-progress-bar {
+        background: var(--accent-teal-dark);
+      }
+
+      /* ==========================================================================
+         Chapter 01: Warm Alabaster Editorial Hero + Obsidian Studio Proof Plate
+         ========================================================================== */
+      .hero-chapter {
+        position: relative;
+        min-height: min(100svh, 920px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(104px, 12vh, 136px) var(--gutter) clamp(56px, 7vh, 84px);
+        background: var(--bg-alabaster);
+        overflow: clip;
+      }
+
+      .hero-chapter__guide {
+        position: absolute;
+        inset: 0;
+        max-width: var(--container-max);
+        margin: 0 auto;
+        pointer-events: none;
+        border-left: 1px solid rgba(21, 23, 26, 0.055);
+        border-right: 1px solid rgba(21, 23, 26, 0.055);
+      }
+
+      .hero-chapter__guide::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 55.5%;
+        width: 1px;
+        background: rgba(21, 23, 26, 0.045);
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: var(--container-max);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.92fr);
+        align-items: center;
+        gap: clamp(32px, 5vw, 76px);
+      }
+
+      .hero-grid > *,
+      .chapter__header > *,
+      .offering-plate > *,
+      .ledger-layout > * {
+        min-width: 0;
+      }
+
+      .hero-role {
+        margin: 0 0 22px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-secondary);
         display: flex;
         flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: baseline;
+        align-items: center;
         gap: 8px;
-        margin-bottom: 10px;
       }
 
-      .card-index {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        color: var(--accent-teal);
-        margin-right: 8px;
+      .hero-role__sep {
+        opacity: 0.4;
       }
 
-      .card h3 {
+      .hero-headline {
         margin: 0;
-        font-size: 18px;
-        font-weight: 600;
+        font-size: clamp(2.15rem, 5.2vw, 5.15rem);
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.038em;
+        color: var(--ink-primary);
       }
 
-      .tag {
-        font-family: var(--font-mono);
+      .hero-headline__line {
+        display: block;
+      }
+
+      .figma-selection {
+        position: relative;
+        display: inline-block;
+        margin-top: 0.05em;
+        padding: 0.01em 0.17em 0.07em 0.13em;
+        border: 1.5px solid var(--accent-teal);
+        background: rgba(0, 125, 146, 0.055);
+      }
+
+      .figma-selection em {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.12em;
+        letter-spacing: -0.012em;
+        color: var(--accent-teal);
+        line-height: 0.94;
+      }
+
+      .fh {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        background: var(--bg-paper);
+        border: 1.5px solid var(--accent-teal);
+      }
+
+      .fh-tl { top: -4.5px; left: -4.5px; }
+      .fh-tr { top: -4.5px; right: -4.5px; }
+      .fh-bl { bottom: -4.5px; left: -4.5px; }
+      .fh-br { bottom: -4.5px; right: -4.5px; }
+
+      .hero-subcopy {
+        margin: 26px 0 0;
+        max-width: 47ch;
+        font-size: clamp(1rem, 1.25vw, 1.14rem);
+        line-height: 1.62;
+        color: var(--ink-secondary);
+      }
+
+      .hero-actions {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--ink-primary);
+        background: var(--ink-primary);
+        color: var(--bg-paper);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform 200ms var(--ease-editorial),
+          background-color 200ms var(--ease-editorial),
+          border-color 200ms var(--ease-editorial);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-teal);
+        border-color: var(--accent-teal);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 19px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--rule-light-strong);
+        background: rgba(253, 252, 249, 0.56);
+        color: var(--ink-primary);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 200ms var(--ease-editorial),
+          color 200ms var(--ease-editorial),
+          background-color 200ms var(--ease-editorial);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent-teal);
+        color: var(--accent-teal);
+        background: var(--bg-paper);
+      }
+
+      .btn-teal-dark {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--accent-teal-dark);
+        background: var(--accent-teal-dark);
+        color: var(--bg-obsidian);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background-color 180ms var(--ease-editorial),
+          transform 180ms var(--ease-editorial);
+      }
+
+      .btn-teal-dark:hover {
+        background: #67def0;
+        transform: translateY(-1px);
+      }
+
+      .btn-ghost-dark {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--rule-dark-strong);
+        background: rgba(18, 24, 32, 0.72);
+        color: var(--ink-light-primary);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 180ms var(--ease-editorial),
+          color 180ms var(--ease-editorial),
+          background-color 180ms var(--ease-editorial);
+      }
+
+      .btn-ghost-dark:hover {
+        border-color: var(--accent-teal-dark);
+        color: var(--accent-teal-dark);
+        background: rgba(24, 34, 46, 0.9);
+      }
+
+      .hero-pillars {
+        margin-top: clamp(36px, 5.5vh, 56px);
+        width: 100%;
+        max-width: 580px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--rule-light);
+        border-bottom: 1px solid var(--rule-light);
+      }
+
+      .pillar-btn {
+        appearance: none;
+        border: 0;
+        border-right: 1px solid var(--rule-light);
+        background: transparent;
+        padding: 16px 14px 16px 0;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        cursor: pointer;
+        text-align: left;
+        transition: background-color 180ms var(--ease-editorial);
+      }
+
+      .pillar-btn:not(:first-child) {
+        padding-left: 16px;
+      }
+
+      .pillar-btn:last-child {
+        border-right: 0;
+      }
+
+      .pillar-btn__num {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 26px;
+        line-height: 1;
+        color: var(--accent-teal);
+      }
+
+      .pillar-btn__label {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        transition: color 180ms var(--ease-editorial);
+      }
+
+      .pillar-btn:hover .pillar-btn__label,
+      .pillar-btn[aria-selected='true'] .pillar-btn__label {
+        color: var(--ink-primary);
+      }
+
+      /* Right Column: Sculptural Obsidian Glass Dossier Plate */
+      .hero-stage {
+        position: relative;
+        min-width: 0;
+      }
+
+      .dossier-plate {
+        position: relative;
+        z-index: 1;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(242, 244, 247, 0.14);
+        background: linear-gradient(155deg, #151d27 0%, #0b0f14 70%);
+        color: var(--ink-light-primary);
+        box-shadow:
+          0 2px 6px rgba(0, 0, 0, 0.34),
+          0 36px 76px -26px rgba(11, 15, 20, 0.48),
+          0 0 72px -24px rgba(0, 125, 146, 0.22);
+        padding: 24px 26px 26px;
+        overflow: hidden;
+        transition: transform 280ms var(--ease-editorial);
+      }
+
+      .dossier-plate::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          420px circle at var(--mx, 78%) var(--my, 18%),
+          rgba(55, 204, 227, 0.12),
+          transparent 60%
+        );
+      }
+
+      .dossier-plate__top {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--rule-dark);
+      }
+
+      .dossier-plate__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .dossier-plate__title {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink-light-primary);
+      }
+
+      .dossier-plate__status {
         font-size: 12px;
-        color: var(--accent-pine);
-        background: rgba(27, 110, 83, 0.09);
-        padding: 3px 9px;
+        font-weight: 600;
+        color: var(--accent-pine-dark);
+        background: rgba(44, 200, 150, 0.12);
+        border: 1px solid rgba(44, 200, 150, 0.34);
+        padding: 3px 10px;
         border-radius: 999px;
       }
 
-      .card p {
-        margin: 0 0 14px;
-        color: var(--ink-secondary);
-      }
-
-      .card p:last-child {
-        margin-bottom: 0;
-      }
-
-      .deliverable-note {
-        font-size: 14px;
-        color: var(--ink-primary);
-        padding-top: 12px;
-        border-top: 1px solid var(--rule-light);
-      }
-
-      .card-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-        margin-top: 12px;
-        font-size: 14px;
-        font-family: var(--font-mono);
-      }
-
-      .details-list {
-        margin: 0;
-        background: var(--bg-paper);
-        border: 1px solid var(--rule-light);
-        border-radius: 12px;
-        overflow: hidden;
-      }
-
-      .details-row {
+      .dossier-tabs {
+        position: relative;
+        z-index: 1;
         display: grid;
-        grid-template-columns: minmax(160px, 220px) 1fr;
-        gap: 16px;
-        padding: 15px 20px;
-        border-bottom: 1px solid var(--rule-light);
-      }
-
-      .details-row:last-child {
-        border-bottom: 0;
-      }
-
-      .details-row dt {
-        font-family: var(--font-mono);
-        font-size: 13px;
-        color: var(--ink-secondary);
-      }
-
-      .details-row dd {
-        margin: 0;
-        font-size: 15px;
-        color: var(--ink-primary);
-      }
-
-      .links-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 12px;
-        list-style: none;
-        padding: 0;
-        margin: 0;
-      }
-
-      .links-grid li {
-        padding: 14px 16px;
-        background: var(--bg-paper);
-        border: 1px solid var(--rule-light);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 16px;
+        padding: 4px;
         border-radius: 10px;
+        background: rgba(242, 244, 247, 0.04);
+        border: 1px solid rgba(242, 244, 247, 0.08);
       }
 
-      .link-label {
-        display: block;
+      .dossier-tab {
+        appearance: none;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--ink-light-secondary);
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 8px 6px;
+        cursor: pointer;
+        transition:
+          background-color 180ms var(--ease-editorial),
+          color 180ms var(--ease-editorial),
+          border-color 180ms var(--ease-editorial);
+      }
+
+      .dossier-tab:hover {
+        color: var(--ink-light-primary);
+      }
+
+      .dossier-tab[aria-selected='true'] {
+        background: rgba(55, 204, 227, 0.13);
+        border-color: rgba(55, 204, 227, 0.36);
+        color: var(--ink-light-primary);
+      }
+
+      .dossier-panel {
+        position: relative;
+        z-index: 1;
+        margin-top: 20px;
+      }
+
+      .dossier-panel[hidden] {
+        display: none;
+      }
+
+      .dossier-panel__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .dossier-panel__heading {
+        margin: 0;
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .dossier-panel__heading em {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+        color: var(--accent-teal-dark);
+        font-size: 1.15em;
+      }
+
+      .dossier-panel__sub {
+        margin: 0 0 18px;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--ink-light-secondary);
+      }
+
+      .dossier-readout {
+        border-radius: 10px;
+        border: 1px solid rgba(242, 244, 247, 0.1);
+        background: rgba(7, 10, 14, 0.78);
+        padding: 14px 16px;
+      }
+
+      .readout-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto auto;
+        align-items: center;
+        gap: 8px 10px;
+        padding: 8px 0;
+        border-top: 1px solid rgba(242, 244, 247, 0.08);
+      }
+
+      .readout-row:first-child {
+        border-top: 0;
+        padding-top: 2px;
+      }
+
+      .readout-row:last-child {
+        padding-bottom: 2px;
+      }
+
+      .readout-row--spec {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .readout-name {
+        font-size: 13px;
+        color: var(--ink-light-secondary);
+      }
+
+      .mono-val {
         font-family: var(--font-mono);
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: var(--ink-secondary);
-        margin-bottom: 4px;
+        font-size: 12px;
+        font-weight: 500;
       }
 
-      .link-url {
-        font-size: 14px;
-        word-break: break-word;
+      .mono-before { color: var(--accent-rust-dark); }
+      .mono-sep { color: rgba(154, 167, 180, 0.55); font-size: 11px; }
+      .mono-after { color: var(--accent-pine-dark); }
+      .mono-teal { color: var(--accent-teal-dark); }
+
+      .dossier-diagram {
+        margin-top: 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(242, 244, 247, 0.08);
+        background: rgba(14, 20, 28, 0.65);
+        padding: 12px 14px;
       }
 
-      footer {
+      .dossier-diagram svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .dossier-foot {
+        position: relative;
+        z-index: 1;
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--rule-dark);
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
-        padding-top: 24px;
+        gap: 8px 16px;
+        font-size: 12.5px;
+        color: var(--ink-light-secondary);
+      }
+
+      .dossier-foot a {
+        color: var(--accent-teal-dark);
+        font-weight: 600;
+      }
+
+      .dossier-foot a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .entity-caption {
+        margin: 14px 2px 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px 16px;
         font-size: 13px;
         color: var(--ink-secondary);
       }
 
-      @media (max-width: 640px) {
-        .page {
-          padding: 24px 16px 48px;
+      /* ==========================================================================
+         Shared Editorial Chapter Architecture
+         ========================================================================== */
+      .chapter {
+        position: relative;
+        padding: clamp(88px, 10vw, 136px) var(--gutter);
+        overflow-x: clip;
+      }
+
+      .chapter--dark {
+        background: var(--bg-obsidian);
+        color: var(--ink-light-primary);
+      }
+
+      .chapter--dark::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: min(760px, 85vw);
+        height: 480px;
+        background: radial-gradient(ellipse at 85% 15%, rgba(55, 204, 227, 0.085), transparent 68%);
+        pointer-events: none;
+      }
+
+      .chapter--light {
+        background: var(--bg-alabaster);
+        color: var(--ink-primary);
+      }
+
+      .chapter__inner {
+        max-width: var(--container-max);
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      .chapter__header {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: end;
+        gap: 20px clamp(28px, 5vw, 72px);
+        padding-bottom: clamp(32px, 4.5vw, 52px);
+        border-bottom: 1px solid var(--rule-light);
+      }
+
+      .chapter--dark .chapter__header {
+        border-bottom-color: var(--rule-dark-strong);
+      }
+
+      .chapter__kicker {
+        margin: 0 0 12px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--accent-teal);
+      }
+
+      .chapter--dark .chapter__kicker {
+        color: var(--accent-teal-dark);
+      }
+
+      .chapter__title {
+        margin: 0;
+        font-size: clamp(2.1rem, 4.1vw, 3.65rem);
+        font-weight: 700;
+        line-height: 1.07;
+        letter-spacing: -0.032em;
+      }
+
+      .chapter__title em {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.12em;
+        color: var(--accent-teal);
+      }
+
+      .chapter--dark .chapter__title em {
+        color: var(--accent-teal-dark);
+      }
+
+      .chapter__lead {
+        margin: 0;
+        max-width: 46ch;
+        justify-self: end;
+        font-size: 15.5px;
+        line-height: 1.62;
+        color: var(--ink-secondary);
+      }
+
+      .chapter--dark .chapter__lead {
+        color: var(--ink-light-secondary);
+      }
+
+      /* ==========================================================================
+         Chapter 02: Products and Services (Deep Obsidian Architectural Plates)
+         ========================================================================== */
+      .offerings-stack {
+        margin-top: clamp(36px, 4.5vw, 56px);
+        display: grid;
+        gap: 22px;
+      }
+
+      .offering-plate {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+        gap: clamp(24px, 3.5vw, 48px);
+        padding: clamp(26px, 3.4vw, 40px);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(242, 244, 247, 0.12);
+        background: linear-gradient(155deg, rgba(22, 30, 40, 0.88), rgba(11, 16, 22, 0.94));
+        box-shadow: var(--shadow-obsidian);
+        overflow: hidden;
+        transition:
+          border-color 240ms var(--ease-editorial),
+          transform 240ms var(--ease-editorial);
+      }
+
+      .offering-plate:hover {
+        border-color: rgba(55, 204, 227, 0.34);
+        transform: translateY(-2px);
+      }
+
+      .offering-plate__meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .offering-plate__num {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 38px;
+        line-height: 0.95;
+        color: var(--accent-teal-dark);
+      }
+
+      .offering-plate__title {
+        margin: 0 0 14px;
+        font-size: clamp(1.32rem, 2.05vw, 1.72rem);
+        font-weight: 700;
+        line-height: 1.22;
+        letter-spacing: -0.022em;
+        color: var(--ink-light-primary);
+      }
+
+      .offering-plate__tag {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent-pine-dark);
+        background: rgba(44, 200, 150, 0.12);
+        border: 1px solid rgba(44, 200, 150, 0.32);
+        padding: 4px 11px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .offering-plate__desc {
+        margin: 0 0 18px;
+        font-size: 15.5px;
+        line-height: 1.64;
+        color: #d3dde6;
+      }
+
+      .offering-plate__deliverable {
+        margin: 0;
+        padding-top: 16px;
+        border-top: 1px solid var(--rule-dark);
+        font-size: 14px;
+        line-height: 1.58;
+        color: var(--ink-light-secondary);
+      }
+
+      .offering-plate__links {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .spec-box {
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(242, 244, 247, 0.1);
+        background: rgba(7, 10, 14, 0.72);
+        padding: 20px 22px;
+      }
+
+      .spec-box__label {
+        margin: 0 0 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-light-primary);
+      }
+
+      .spec-box__foot {
+        margin: 16px 0 0;
+        padding-top: 12px;
+        border-top: 1px solid rgba(242, 244, 247, 0.08);
+        font-size: 12.5px;
+        color: var(--ink-light-secondary);
+      }
+
+      /* Live Public Catalog Ledger inside Obsidian Chapter */
+      .catalog-block {
+        margin-top: clamp(56px, 7vw, 88px);
+        padding-top: clamp(36px, 4.5vw, 52px);
+        border-top: 1px solid var(--rule-dark-strong);
+      }
+
+      .catalog-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 14px 28px;
+        margin-bottom: 24px;
+      }
+
+      .catalog-title {
+        margin: 0;
+        font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+        font-weight: 700;
+        letter-spacing: -0.024em;
+      }
+
+      .catalog-title em {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+        color: var(--accent-teal-dark);
+      }
+
+      .catalog-sub {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink-light-secondary);
+      }
+
+      .catalog-list {
+        border-top: 1px solid var(--rule-dark);
+      }
+
+      .catalog-row {
+        display: grid;
+        grid-template-columns: 44px minmax(190px, 0.68fr) minmax(0, 1.32fr) auto;
+        gap: 8px 24px;
+        align-items: baseline;
+        padding: 18px 8px;
+        border-bottom: 1px solid var(--rule-dark);
+        transition:
+          background-color 180ms var(--ease-editorial),
+          padding-left 180ms var(--ease-editorial);
+      }
+
+      .catalog-row:hover {
+        background: rgba(255, 255, 255, 0.025);
+        padding-left: 14px;
+      }
+
+      .catalog-row__num {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 22px;
+        color: var(--accent-teal-dark);
+      }
+
+      .catalog-row__name {
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--ink-light-primary);
+      }
+
+      .catalog-row__name:hover {
+        color: var(--accent-teal-dark);
+      }
+
+      .catalog-row__role {
+        font-size: 14px;
+        color: var(--ink-light-secondary);
+      }
+
+      .catalog-row__right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        white-space: nowrap;
+      }
+
+      .catalog-badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 999px;
+        color: var(--accent-pine-dark);
+        background: rgba(44, 200, 150, 0.12);
+        border: 1px solid rgba(44, 200, 150, 0.34);
+      }
+
+      .catalog-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--accent-teal-dark);
+      }
+
+      .catalog-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* ==========================================================================
+         Chapter 03: Warm Alabaster Process + Operations & Billing Ledger
+         ========================================================================== */
+      .process-strip {
+        margin-top: clamp(32px, 4vw, 48px);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--rule-light);
+        border-bottom: 1px solid var(--rule-light);
+      }
+
+      .process-step {
+        padding: 28px 26px 28px 0;
+        border-right: 1px solid var(--rule-light);
+      }
+
+      .process-step:not(:first-child) {
+        padding-left: 28px;
+      }
+
+      .process-step:last-child {
+        border-right: 0;
+        padding-right: 0;
+      }
+
+      .process-step__num {
+        display: block;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 38px;
+        line-height: 1;
+        color: var(--accent-teal);
+        margin-bottom: 12px;
+      }
+
+      .process-step__title {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .process-step__copy {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--ink-secondary);
+      }
+
+      .ledger-layout {
+        margin-top: clamp(56px, 7vw, 88px);
+        display: grid;
+        grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+
+      .ledger-aside {
+        position: sticky;
+        top: 108px;
+      }
+
+      .ledger-aside__title {
+        margin: 0 0 16px;
+        font-size: clamp(1.75rem, 3vw, 2.55rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.028em;
+      }
+
+      .ledger-aside__title em {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.12em;
+        color: var(--accent-teal);
+      }
+
+      .ledger-aside__copy {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.64;
+        color: var(--ink-secondary);
+      }
+
+      .ledger-card {
+        margin: 0;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--rule-light);
+        background: var(--bg-paper);
+        box-shadow: var(--shadow-plate);
+        overflow: hidden;
+      }
+
+      .ledger-row {
+        display: grid;
+        grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+        gap: 12px 24px;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--rule-light);
+      }
+
+      .ledger-row:last-child {
+        border-bottom: 0;
+      }
+
+      .ledger-row dt {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink-secondary);
+      }
+
+      .ledger-row dd {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.56;
+        color: var(--ink-primary);
+      }
+
+      .ledger-row a {
+        color: var(--accent-teal);
+        font-weight: 600;
+      }
+
+      .ledger-row a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* ==========================================================================
+         Chapter 04: Deep Obsidian Closing Spread & Channels
+         ========================================================================== */
+      .close-chapter {
+        padding-bottom: clamp(44px, 6vw, 68px);
+      }
+
+      .close-hero {
+        padding-bottom: clamp(44px, 5.5vw, 68px);
+        border-bottom: 1px solid var(--rule-dark-strong);
+      }
+
+      .close-title {
+        margin: 0;
+        max-width: 18ch;
+        font-size: clamp(2.4rem, 5.1vw, 4.55rem);
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+      }
+
+      .close-title em {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.12em;
+        color: var(--accent-teal-dark);
+      }
+
+      .close-email-row {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 20px;
+      }
+
+      .close-email-link {
+        font-size: clamp(1.15rem, 2.2vw, 1.85rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink-light-primary);
+        border-bottom: 1px solid rgba(55, 204, 227, 0.5);
+        padding-bottom: 3px;
+        transition: color 180ms var(--ease-editorial), border-color 180ms var(--ease-editorial);
+      }
+
+      .close-email-link:hover {
+        color: var(--accent-teal-dark);
+        border-bottom-color: var(--accent-teal-dark);
+      }
+
+      .close-btns {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .channels-grid {
+        margin-top: clamp(36px, 4.5vw, 52px);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .channel-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 24px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--rule-dark);
+        background: rgba(18, 24, 32, 0.68);
+        transition:
+          border-color 200ms var(--ease-editorial),
+          background-color 200ms var(--ease-editorial),
+          transform 200ms var(--ease-editorial);
+      }
+
+      .channel-card:hover {
+        border-color: rgba(55, 204, 227, 0.42);
+        background: rgba(22, 31, 42, 0.92);
+        transform: translateY(-2px);
+      }
+
+      .channel-card__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .channel-card__name {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink-light-primary);
+      }
+
+      .channel-card__handle {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--accent-teal-dark);
+      }
+
+      .channel-card__role {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--ink-light-secondary);
+      }
+
+      .site-footer {
+        margin-top: clamp(48px, 6vw, 72px);
+        padding-top: 24px;
+        border-top: 1px solid var(--rule-dark);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px 24px;
+        font-size: 13px;
+        color: var(--ink-light-secondary);
+      }
+
+      .site-footer__links {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .site-footer__links a:hover {
+        color: var(--accent-teal-dark);
+      }
+
+      /* Progressive Reveal Animation (Default visible if JS is disabled) */
+      .js-animate [data-reveal] {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 580ms var(--ease-editorial),
+          transform 580ms var(--ease-editorial);
+      }
+
+      .js-animate [data-reveal].is-revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .js-animate [data-reveal] {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      /* ==========================================================================
+         Responsive Refinements
+         ========================================================================== */
+      @media (max-width: 1024px) {
+        .hero-grid,
+        .chapter__header,
+        .offering-plate,
+        .ledger-layout {
+          grid-template-columns: minmax(0, 1fr);
         }
 
-        .details-row {
-          grid-template-columns: 1fr;
+        .hero-chapter__guide::before {
+          display: none;
+        }
+
+        .chapter__lead {
+          justify-self: start;
+        }
+
+        .ledger-aside {
+          position: static;
+        }
+
+        .catalog-row {
+          grid-template-columns: 36px minmax(0, 1fr);
+        }
+
+        .catalog-row__role,
+        .catalog-row__right {
+          grid-column: 2;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .site-header__inner {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+
+        .site-nav,
+        .live-clock {
+          display: none;
+        }
+
+        .hero-pillars,
+        .process-strip,
+        .channels-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .pillar-btn,
+        .process-step {
+          border-right: 0;
+          border-bottom: 1px solid var(--rule-light);
+          padding: 16px 0;
+        }
+
+        .pillar-btn:not(:first-child),
+        .process-step:not(:first-child) {
+          padding-left: 0;
+        }
+
+        .pillar-btn:last-child,
+        .process-step:last-child {
+          border-bottom: 0;
+        }
+
+        .ledger-row {
+          grid-template-columns: minmax(0, 1fr);
           gap: 4px;
+          padding: 15px 18px;
+        }
+
+        .catalog-row__right {
+          flex-wrap: wrap;
+          white-space: normal;
+        }
+
+        .dossier-plate {
+          padding: 20px 18px 22px;
+        }
+
+        .readout-row {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 3px;
+        }
+
+        .readout-row .mono-sep {
+          display: none;
+        }
+
+        .close-email-link {
+          word-break: break-all;
         }
       }
     </style>
   </head>
   <body>
-    <div class="page">
-      <header class="topbar">
-        <a class="brand" href="https://shk2005.github.io/services/">
-          <img src="../assets/logo-mark-dark.svg" alt="" width="22" height="22" />
-          <span>Srinath Nanda Kumar</span>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="pointer-reticle" id="pointer-reticle" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+      <div class="site-header__inner">
+        <a href="#top" class="brand-lockup" data-interactive="true" aria-label="Srinath Nanda Kumar home">
+          <img
+            src="../assets/logo-mark-light.svg"
+            alt=""
+            class="brand-lockup__mark"
+            id="brand-mark-img"
+            width="20"
+            height="31"
+          />
+          <span class="brand-lockup__wordmark">Srinath</span>
         </a>
-        <span>Navi Mumbai, India · Independent sole trader</span>
-      </header>
 
-      <main>
-        <div class="hero">
-          <p class="eyebrow">Independent sole trader and freelancer</p>
-          <h1>Srinath Nanda Kumar</h1>
-          <p class="lead">
-            Independent AI systems and workflow builder in Navi Mumbai, India. I build downloadable AI agent skills and
-            video QA tools, reusable n8n and multi-model automation templates, and technical website crawlability audit
-            notes for international clients.
-          </p>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#offerings" class="site-nav__link" data-interactive="true">Offerings</a>
+          <a href="#catalog" class="site-nav__link" data-interactive="true">Live catalog</a>
+          <a href="#billing" class="site-nav__link" data-interactive="true">Billing</a>
+          <a href="#contact" class="site-nav__link" data-interactive="true">Contact</a>
+        </nav>
 
-          <dl class="meta-grid">
-            <div class="meta-item">
-              <dt>Legal business name</dt>
-              <dd>Srinath Nanda Kumar</dd>
-            </div>
-            <div class="meta-item">
-              <dt>Business structure</dt>
-              <dd>Sole trader / freelancer (India)</dd>
-            </div>
-            <div class="meta-item">
-              <dt>Location</dt>
-              <dd>Navi Mumbai, Maharashtra, India</dd>
-            </div>
-            <div class="meta-item">
-              <dt>Business contact</dt>
-              <dd><a href="mailto:srinathnandakumar91@gmail.com">srinathnandakumar91@gmail.com</a></dd>
-            </div>
-          </dl>
+        <div class="header-controls">
+          <span class="live-clock" id="live-clock" aria-label="Current Navi Mumbai time">Navi Mumbai, IST</span>
+          <a href="mailto:srinathnandakumar91@gmail.com" class="hdr-cta" data-interactive="true">Start a brief</a>
         </div>
+      </div>
+      <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+    </header>
 
-        <section aria-labelledby="activities-heading">
-          <h2 id="activities-heading">Main business activities</h2>
-          <p class="section-intro">
-            All products and technical services are created and delivered remotely in digital formats for overseas
-            founders, independent creators, and small technical teams. Core activities cover local AI agent skill
-            packages, automated media preflight checks, n8n workflow automation templates, and written technical audits
-            for search and AI crawlability.
-          </p>
-        </section>
+    <main id="top">
+      <!-- Chapter 01: Warm Alabaster Editorial Hero -->
+      <section class="hero-chapter" data-theme-chapter="light" aria-labelledby="hero-heading">
+        <div class="hero-chapter__guide" aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div>
+            <p class="hero-role" data-reveal>
+              <span>Srinath Nanda Kumar</span>
+              <span class="hero-role__sep" aria-hidden="true">/</span>
+              <span>Sole trader and freelancer</span>
+              <span class="hero-role__sep" aria-hidden="true">/</span>
+              <span>Navi Mumbai, India</span>
+            </p>
 
-        <section aria-labelledby="offerings-heading">
-          <h2 id="offerings-heading">Products and services</h2>
-          <p class="section-intro">
-            Every deliverable runs on the client's own tools or ships as a standalone file. No hosted SaaS subscription
-            is bundled.
-          </p>
+            <h1 class="hero-headline" id="hero-heading" data-reveal>
+              <span class="hero-headline__line">AI workflows built</span>
+              <span class="hero-headline__line">
+                to ship
+                <span class="figma-selection">
+                  <em>clean.</em>
+                  <span class="fh fh-tl" aria-hidden="true"></span>
+                  <span class="fh fh-tr" aria-hidden="true"></span>
+                  <span class="fh fh-bl" aria-hidden="true"></span>
+                  <span class="fh fh-br" aria-hidden="true"></span>
+                </span>
+              </span>
+            </h1>
 
-          <div class="cards">
-            <article class="card">
-              <div class="card-head">
-                <h3><span class="card-index">01</span>Downloadable AI agent skills and QA utilities</h3>
-                <span class="tag">Digital product</span>
+            <p class="hero-subcopy" data-reveal>
+              Independent AI systems and workflow builder. I build downloadable AI agent skills, local video QA
+              utilities, n8n and multi-model automation templates, and technical website crawlability audits for
+              international clients.
+            </p>
+
+            <div class="hero-actions" data-reveal>
+              <a href="mailto:srinathnandakumar91@gmail.com" class="btn-primary" data-interactive="true">Email a brief</a>
+              <a href="#offerings" class="btn-secondary" data-interactive="true">View offerings</a>
+              <a
+                href="https://www.agensi.io/creators/srinath-nanda-kumar"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+                data-interactive="true"
+              >Agensi storefront</a>
+            </div>
+
+            <div class="hero-pillars" role="tablist" aria-label="Core deliverables preview" data-reveal>
+              <button
+                type="button"
+                class="pillar-btn"
+                role="tab"
+                aria-selected="true"
+                data-dossier-target="qa"
+                data-interactive="true"
+              >
+                <span class="pillar-btn__num">01</span>
+                <span class="pillar-btn__label">Agent skills and QA</span>
+              </button>
+              <button
+                type="button"
+                class="pillar-btn"
+                role="tab"
+                aria-selected="false"
+                data-dossier-target="n8n"
+                data-interactive="true"
+              >
+                <span class="pillar-btn__num">02</span>
+                <span class="pillar-btn__label">n8n templates</span>
+              </button>
+              <button
+                type="button"
+                class="pillar-btn"
+                role="tab"
+                aria-selected="false"
+                data-dossier-target="crawl"
+                data-interactive="true"
+              >
+                <span class="pillar-btn__num">03</span>
+                <span class="pillar-btn__label">Crawlability audits</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-stage" data-reveal>
+            <div class="dossier-plate" id="dossier-plate">
+              <div class="dossier-plate__top">
+                <span class="dossier-plate__brand">
+                  <img src="../assets/logo-mark-dark.svg" alt="" width="15" height="24" />
+                  <span class="dossier-plate__title">Live deliverable dossier</span>
+                </span>
+                <span class="dossier-plate__status">Digital delivery</span>
               </div>
-              <p>
-                Self-contained local SKILL.md packages and Python or FFmpeg utilities that run on standard command-line
-                tools with zero extra paid API subscriptions. My live public release, Motion Preflight QA, runs an
-                8-gate FFmpeg delivery audit, generates 6-frame Reels, TikTok, and Shorts safe-zone contact sheets, and
-                masters audio to -14.0 LUFS so code-rendered videos play reliably on iPhones.
-              </p>
-              <p class="deliverable-note">
-                Deliverables: downloadable skill archives, local verification scripts, test fixtures, and setup
-                documentation via Agensi or direct digital delivery.
-              </p>
-              <div class="card-links">
-                <a href="https://www.agensi.io/skills/motion-preflight-qa-reels-safe-area-and-ffmpeg-audit" target="_blank" rel="noopener noreferrer">Motion Preflight QA on Agensi</a>
-                <a href="https://github.com/Shk2005/motion-preflight-qa" target="_blank" rel="noopener noreferrer">Open-source repository on GitHub</a>
+
+              <div class="dossier-tabs" role="tablist" aria-label="Inspect deliverable sample">
+                <button
+                  type="button"
+                  class="dossier-tab"
+                  role="tab"
+                  aria-selected="true"
+                  data-dossier-target="qa"
+                  data-interactive="true"
+                >01 QA skill</button>
+                <button
+                  type="button"
+                  class="dossier-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-dossier-target="n8n"
+                  data-interactive="true"
+                >02 n8n flow</button>
+                <button
+                  type="button"
+                  class="dossier-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-dossier-target="crawl"
+                  data-interactive="true"
+                >03 Crawl audit</button>
+              </div>
+
+              <div class="dossier-panel" data-dossier-panel="qa">
+                <div class="dossier-panel__head">
+                  <h2 class="dossier-panel__heading">Motion Preflight <em>QA</em></h2>
+                </div>
+                <p class="dossier-panel__sub">
+                  Verified local Python and FFmpeg test run catching iOS black-screen color settings, clipped audio,
+                  and cropped vertical captions before posting.
+                </p>
+                <div class="dossier-readout">
+                  <div class="readout-row">
+                    <span class="readout-name">Phone color profile</span>
+                    <span class="mono-val mono-before">yuv444p</span>
+                    <span class="mono-val mono-sep">to</span>
+                    <span class="mono-val mono-after">yuv420p</span>
+                  </div>
+                  <div class="readout-row">
+                    <span class="readout-name">Loudness master</span>
+                    <span class="mono-val mono-before">-49.8 LUFS</span>
+                    <span class="mono-val mono-sep">to</span>
+                    <span class="mono-val mono-after">-14.0 LUFS</span>
+                  </div>
+                  <div class="readout-row">
+                    <span class="readout-name">Delivery payload</span>
+                    <span class="mono-val mono-before">5.51 MB</span>
+                    <span class="mono-val mono-sep">to</span>
+                    <span class="mono-val mono-after">3.86 MB</span>
+                  </div>
+                  <div class="readout-row">
+                    <span class="readout-name">8-gate audit score</span>
+                    <span class="mono-val mono-before">50/100 FAIL</span>
+                    <span class="mono-val mono-sep">to</span>
+                    <span class="mono-val mono-after">100/100 PASS</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dossier-panel" data-dossier-panel="n8n" hidden>
+                <div class="dossier-panel__head">
+                  <h2 class="dossier-panel__heading">n8n workflow <em>packages</em></h2>
+                </div>
+                <p class="dossier-panel__sub">
+                  Importable JSON pipelines and multi-model routing templates built to run inside the client's own
+                  accounts with zero hosted lock-in.
+                </p>
+                <div class="dossier-diagram" aria-hidden="true">
+                  <svg viewBox="0 0 420 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="16" width="84" height="36" rx="7" fill="#121B24" stroke="#37CCE3" stroke-opacity="0.45" />
+                    <text x="44" y="38" text-anchor="middle" fill="#F2F4F7" font-family="IBM Plex Mono, monospace" font-size="10.5">Trigger</text>
+                    <line x1="86" y1="34" x2="112" y2="34" stroke="#37CCE3" stroke-opacity="0.6" stroke-width="1.2" />
+                    <rect x="112" y="16" width="88" height="36" rx="7" fill="#121B24" stroke="#37CCE3" stroke-opacity="0.45" />
+                    <text x="156" y="38" text-anchor="middle" fill="#F2F4F7" font-family="IBM Plex Mono, monospace" font-size="10.5">Validate</text>
+                    <line x1="200" y1="34" x2="226" y2="34" stroke="#37CCE3" stroke-opacity="0.6" stroke-width="1.2" />
+                    <rect x="226" y="16" width="84" height="36" rx="7" fill="#121B24" stroke="#37CCE3" stroke-opacity="0.45" />
+                    <text x="268" y="38" text-anchor="middle" fill="#F2F4F7" font-family="IBM Plex Mono, monospace" font-size="10.5">Router</text>
+                    <line x1="310" y1="34" x2="334" y2="34" stroke="#2CC896" stroke-opacity="0.7" stroke-width="1.2" />
+                    <rect x="334" y="16" width="84" height="36" rx="7" fill="#0F221C" stroke="#2CC896" stroke-opacity="0.65" />
+                    <text x="376" y="38" text-anchor="middle" fill="#2CC896" font-family="IBM Plex Mono, monospace" font-size="10.5">Handoff</text>
+                  </svg>
+                </div>
+                <div class="dossier-readout" style="margin-top: 12px;">
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Workflow export</span>
+                    <span class="mono-val mono-teal">workflow.json</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Schema and prompts</span>
+                    <span class="mono-val mono-teal">prompt-contract.json</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Setup documentation</span>
+                    <span class="mono-val mono-after">setup-guide.md</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dossier-panel" data-dossier-panel="crawl" hidden>
+                <div class="dossier-panel__head">
+                  <h2 class="dossier-panel__heading">Crawlability <em>diagnostics</em></h2>
+                </div>
+                <p class="dossier-panel__sub">
+                  Technical audits inspecting how search crawlers and AI retrieval bots fetch, render, parse, and cite
+                  your public pages.
+                </p>
+                <div class="dossier-readout">
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Bot access and indexing</span>
+                    <span class="mono-val mono-teal">robots.txt / sitemap.xml</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">No-JS content visibility</span>
+                    <span class="mono-val mono-teal">SSR / static HTML check</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Entity and schema graph</span>
+                    <span class="mono-val mono-teal">JSON-LD / canonicals</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Final deliverable</span>
+                    <span class="mono-val mono-after">PDF + Markdown fix list</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dossier-foot">
+                <span>Legal name: Srinath Nanda Kumar</span>
+                <a
+                  href="https://www.agensi.io/skills/motion-preflight-qa-reels-safe-area-and-ffmpeg-audit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-interactive="true"
+                >Inspect live skill</a>
+              </div>
+            </div>
+
+            <div class="entity-caption">
+              <span>Sole trader, Navi Mumbai, Maharashtra, India</span>
+              <a href="mailto:srinathnandakumar91@gmail.com" data-interactive="true">srinathnandakumar91@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 02: Products and Services + Live Catalog (Deep Obsidian) -->
+      <section class="chapter chapter--dark" id="offerings" data-theme-chapter="dark" aria-labelledby="offerings-heading">
+        <div class="chapter__inner">
+          <div class="chapter__header" data-reveal>
+            <div>
+              <p class="chapter__kicker">Products and services</p>
+              <h2 class="chapter__title" id="offerings-heading">
+                Three deliverables, <em>zero hosted lock-in.</em>
+              </h2>
+            </div>
+            <p class="chapter__lead">
+              Every agent skill, automation template, and technical audit runs on your own infrastructure or arrives as
+              a standalone digital package.
+            </p>
+          </div>
+
+          <div class="offerings-stack">
+            <article class="offering-plate" id="offering-qa" data-reveal>
+              <div>
+                <div class="offering-plate__meta">
+                  <span class="offering-plate__num">01</span>
+                  <span class="offering-plate__tag">Digital product</span>
+                </div>
+                <h3 class="offering-plate__title">Downloadable AI agent skills and QA utilities</h3>
+                <p class="offering-plate__desc">
+                  Self-contained local SKILL.md packages and Python or FFmpeg utilities built to run on standard
+                  command-line tools with zero extra paid API keys. My live open-source release, Motion Preflight QA,
+                  runs an 8-gate FFmpeg check, renders 6-frame Reels, TikTok, and Shorts safe-zone contact sheets, and
+                  masters audio to -14.0 LUFS so code-rendered videos play cleanly on iPhones.
+                </p>
+                <p class="offering-plate__deliverable">
+                  Deliverables: downloadable skill archives, local verification scripts, test fixtures, and setup
+                  documentation delivered via Agensi or direct file transfer.
+                </p>
+                <div class="offering-plate__links">
+                  <a
+                    href="https://www.agensi.io/skills/motion-preflight-qa-reels-safe-area-and-ffmpeg-audit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-teal-dark"
+                    data-interactive="true"
+                  >View on Agensi</a>
+                  <a
+                    href="https://github.com/Shk2005/motion-preflight-qa"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-ghost-dark"
+                    data-interactive="true"
+                  >Inspect on GitHub</a>
+                </div>
+              </div>
+
+              <div class="spec-box">
+                <div>
+                  <p class="spec-box__label">Measured test run (Motion Preflight QA)</p>
+                  <div class="readout-row">
+                    <span class="readout-name">Pixel format</span>
+                    <span class="mono-val mono-before">yuv444p</span>
+                    <span class="mono-val mono-sep">to</span>
+                    <span class="mono-val mono-after">yuv420p</span>
+                  </div>
+                  <div class="readout-row">
+                    <span class="readout-name">Audio target</span>
+                    <span class="mono-val mono-before">-49.8 LUFS</span>
+                    <span class="mono-val mono-sep">to</span>
+                    <span class="mono-val mono-after">-14.0 LUFS</span>
+                  </div>
+                  <div class="readout-row">
+                    <span class="readout-name">Web faststart</span>
+                    <span class="mono-val mono-before">false</span>
+                    <span class="mono-val mono-sep">to</span>
+                    <span class="mono-val mono-after">true</span>
+                  </div>
+                  <div class="readout-row">
+                    <span class="readout-name">File payload</span>
+                    <span class="mono-val mono-before">5.51 MB</span>
+                    <span class="mono-val mono-sep">to</span>
+                    <span class="mono-val mono-after">3.86 MB</span>
+                  </div>
+                </div>
+                <p class="spec-box__foot">Works with Claude Code, Cursor, Codex, Antigravity, HyperFrames, and Remotion.</p>
               </div>
             </article>
 
-            <article class="card">
-              <div class="card-head">
-                <h3><span class="card-index">02</span>Workflow automation templates (n8n and multi-model pipelines)</h3>
-                <span class="tag">Template and setup</span>
+            <article class="offering-plate" id="offering-n8n" data-reveal>
+              <div>
+                <div class="offering-plate__meta">
+                  <span class="offering-plate__num">02</span>
+                  <span class="offering-plate__tag">Template and setup</span>
+                </div>
+                <h3 class="offering-plate__title">Workflow automation templates (n8n and multi-model pipelines)</h3>
+                <p class="offering-plate__desc">
+                  Ready-to-import n8n JSON workflows and local multi-model prompt routing pipelines for structured
+                  research, file validation, and repeatable editorial or operational handoffs. Every template runs
+                  inside your own n8n instance and API accounts with no hosted SaaS platform attached.
+                </p>
+                <p class="offering-plate__deliverable">
+                  Deliverables: exportable n8n workflow JSON files, typed prompt schemas, environment variable
+                  checklists, and written configuration walkthroughs.
+                </p>
               </div>
-              <p>
-                Ready-to-import n8n JSON workflows and local multi-model prompt routing setups for structured research,
-                media validation, and repeatable content handoff pipelines. Each template is built to run inside the
-                buyer's own n8n instance and API accounts.
-              </p>
-              <p class="deliverable-note">
-                Deliverables: exportable n8n workflow JSON files, prompt schemas, environment variable checklists, and
-                written setup instructions.
-              </p>
+
+              <div class="spec-box">
+                <div>
+                  <p class="spec-box__label">Included package files</p>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Importable automation graph</span>
+                    <span class="mono-val mono-teal">workflow.json</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Model input and output rules</span>
+                    <span class="mono-val mono-teal">schema.json</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Credentials template</span>
+                    <span class="mono-val mono-teal">.env.example</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Deployment notes</span>
+                    <span class="mono-val mono-after">setup-guide.md</span>
+                  </div>
+                </div>
+                <p class="spec-box__foot">Built for self-hosted n8n, n8n Cloud, and local Python or Node tooling.</p>
+              </div>
             </article>
 
-            <article class="card">
-              <div class="card-head">
-                <h3><span class="card-index">03</span>Technical AI search and website crawlability audits</h3>
-                <span class="tag">Technical audit</span>
+            <article class="offering-plate" id="offering-crawl" data-reveal>
+              <div>
+                <div class="offering-plate__meta">
+                  <span class="offering-plate__num">03</span>
+                  <span class="offering-plate__tag">Technical audit</span>
+                </div>
+                <h3 class="offering-plate__title">Technical AI search and website crawlability audits</h3>
+                <p class="offering-plate__desc">
+                  Written technical diagnostic reviews examining how traditional search crawlers and AI retrieval bots
+                  fetch, render, parse, and cite your public pages. Each audit checks real HTTP responses, raw HTML
+                  visibility without JavaScript, crawl directives, canonical rules, and structured schema graphs.
+                </p>
+                <p class="offering-plate__deliverable">
+                  Deliverables: standalone Markdown or PDF diagnostic report with verified page-level findings and a
+                  prioritized fix list ready for your team to implement.
+                </p>
               </div>
-              <p>
-                Written diagnostic reviews examining how search crawlers and AI retrieval bots fetch, parse, and cite a
-                public website. Each audit inspects robots.txt policies, XML sitemaps, server-rendered HTML visibility,
-                canonical tags, internal link structure, and JSON-LD structured data.
-              </p>
-              <p class="deliverable-note">
-                Deliverables: standalone Markdown or PDF diagnostic report with verified page checks and prioritized
-                technical fixes.
-              </p>
+
+              <div class="spec-box">
+                <div>
+                  <p class="spec-box__label">Diagnostic checks covered</p>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Crawler directives</span>
+                    <span class="mono-val mono-teal">robots.txt &amp; sitemaps</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Initial HTML visibility</span>
+                    <span class="mono-val mono-teal">Static &amp; SSR audit</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">URL canonicalization</span>
+                    <span class="mono-val mono-teal">Redirects &amp; canonicals</span>
+                  </div>
+                  <div class="readout-row readout-row--spec">
+                    <span class="readout-name">Entity markup</span>
+                    <span class="mono-val mono-after">JSON-LD validation</span>
+                  </div>
+                </div>
+                <p class="spec-box__foot">Delivered remotely as a fixed-scope written technical document.</p>
+              </div>
             </article>
           </div>
-        </section>
 
-        <section aria-labelledby="billing-heading">
-          <h2 id="billing-heading">Delivery, invoicing, and terms</h2>
-          <dl class="details-list">
-            <div class="details-row">
-              <dt>Delivery method</dt>
-              <dd>Remote electronic delivery via Agensi marketplace, GitHub repository access, or direct file transfer.</dd>
+          <div class="catalog-block" id="catalog" data-reveal>
+            <div class="catalog-head">
+              <h3 class="catalog-title">Public releases and <em>live code.</em></h3>
+              <p class="catalog-sub">Verify real shipped tools and public profiles directly.</p>
             </div>
-            <div class="details-row">
-              <dt>Pricing structure</dt>
-              <dd>Fixed-fee downloadable digital products, template packs, or scoped written technical audits quoted in writing before work begins.</dd>
-            </div>
-            <div class="details-row">
-              <dt>Invoicing entity</dt>
-              <dd>Commercial invoices issued directly under the legal name Srinath Nanda Kumar (sole trader, Navi Mumbai, India).</dd>
-            </div>
-            <div class="details-row">
-              <dt>Payment methods</dt>
-              <dd>International bank transfers (USD, EUR, GBP, AUD, CAD) and marketplace creator payouts settled to INR.</dd>
-            </div>
-            <div class="details-row">
-              <dt>Client inquiries</dt>
-              <dd>Email <a href="mailto:srinathnandakumar91@gmail.com">srinathnandakumar91@gmail.com</a> with your repository, workflow brief, or website URL.</dd>
-            </div>
-          </dl>
-        </section>
 
-        <section aria-labelledby="profiles-heading">
-          <h2 id="profiles-heading">Public profiles and live code</h2>
-          <ul class="links-grid">
-            <li>
-              <span class="link-label">Agensi creator storefront</span>
-              <a class="link-url" href="https://www.agensi.io/creators/srinath-nanda-kumar" target="_blank" rel="noopener noreferrer">agensi.io/creators/srinath-nanda-kumar</a>
-            </li>
-            <li>
-              <span class="link-label">Live Agensi skill</span>
-              <a class="link-url" href="https://www.agensi.io/skills/motion-preflight-qa-reels-safe-area-and-ffmpeg-audit" target="_blank" rel="noopener noreferrer">Motion Preflight QA (Free)</a>
-            </li>
-            <li>
-              <span class="link-label">GitHub profile</span>
-              <a class="link-url" href="https://github.com/Shk2005" target="_blank" rel="noopener noreferrer">github.com/Shk2005</a>
-            </li>
-            <li>
-              <span class="link-label">LinkedIn</span>
-              <a class="link-url" href="https://www.linkedin.com/in/srinath-nanda-kumar-3045a228a/" target="_blank" rel="noopener noreferrer">linkedin.com/in/srinath-nanda-kumar-3045a228a</a>
-            </li>
-          </ul>
-        </section>
-      </main>
+            <div class="catalog-list">
+              <div class="catalog-row">
+                <span class="catalog-row__num">01</span>
+                <a
+                  href="https://www.agensi.io/skills/motion-preflight-qa-reels-safe-area-and-ffmpeg-audit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="catalog-row__name"
+                  data-interactive="true"
+                >Motion Preflight QA</a>
+                <span class="catalog-row__role">8-gate FFmpeg video QA, 6-frame Reels, TikTok, and Shorts safe-zone sheets, and -14.0 LUFS mastering.</span>
+                <span class="catalog-row__right">
+                  <span class="catalog-badge">Live open-source</span>
+                  <a
+                    href="https://github.com/Shk2005/motion-preflight-qa"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="catalog-link"
+                    data-interactive="true"
+                  >GitHub</a>
+                  <a
+                    href="https://www.agensi.io/skills/motion-preflight-qa-reels-safe-area-and-ffmpeg-audit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="catalog-link"
+                    data-interactive="true"
+                  >Agensi</a>
+                </span>
+              </div>
 
-      <footer>
-        <span>Srinath Nanda Kumar · Navi Mumbai, Maharashtra, India</span>
-        <span>
-          <a href="mailto:srinathnandakumar91@gmail.com">srinathnandakumar91@gmail.com</a>
-          ·
-          <a href="https://shk2005.github.io/">Studio home</a>
-        </span>
-      </footer>
-    </div>
+              <div class="catalog-row">
+                <span class="catalog-row__num">02</span>
+                <a
+                  href="https://github.com/Shk2005/code-motion-studio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="catalog-row__name"
+                  data-interactive="true"
+                >Code Motion Studio</a>
+                <span class="catalog-row__role">Local 60fps HTML-to-MP4 agent skill with storyboard proof sheets and broadcast-safe renders.</span>
+                <span class="catalog-row__right">
+                  <span class="catalog-badge">Live open-source</span>
+                  <a
+                    href="https://github.com/Shk2005/code-motion-studio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="catalog-link"
+                    data-interactive="true"
+                  >GitHub</a>
+                </span>
+              </div>
+
+              <div class="catalog-row">
+                <span class="catalog-row__num">03</span>
+                <a
+                  href="https://www.agensi.io/creators/srinath-nanda-kumar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="catalog-row__name"
+                  data-interactive="true"
+                >Agensi Creator Storefront</a>
+                <span class="catalog-row__role">Public marketplace listing for downloadable local AI agent skills and QA packages.</span>
+                <span class="catalog-row__right">
+                  <span class="catalog-badge">Live storefront</span>
+                  <a
+                    href="https://www.agensi.io/creators/srinath-nanda-kumar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="catalog-link"
+                    data-interactive="true"
+                  >Agensi</a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 03: Process, Main Activities & Billing Ledger (Warm Alabaster) -->
+      <section class="chapter chapter--light" id="billing" data-theme-chapter="light" aria-labelledby="billing-heading">
+        <div class="chapter__inner">
+          <div class="chapter__header" data-reveal>
+            <div>
+              <p class="chapter__kicker">Operations and billing</p>
+              <h2 class="chapter__title" id="billing-heading">
+                Clear scope, <em>direct invoicing.</em>
+              </h2>
+            </div>
+            <p class="chapter__lead">
+              All work is scoped in writing before starting and delivered electronically to overseas clients from Navi
+              Mumbai, India.
+            </p>
+          </div>
+
+          <div class="process-strip" data-reveal>
+            <div class="process-step">
+              <span class="process-step__num">01</span>
+              <h3 class="process-step__title">Share brief or URL</h3>
+              <p class="process-step__copy">
+                Email your repository, workflow requirements, or public website URL to confirm scope and technical fit.
+              </p>
+            </div>
+            <div class="process-step">
+              <span class="process-step__num">02</span>
+              <h3 class="process-step__title">Written quote and build</h3>
+              <p class="process-step__copy">
+                Receive a fixed fee and delivery date in writing. Every workflow, skill, or audit report is tested
+                locally before handoff.
+              </p>
+            </div>
+            <div class="process-step">
+              <span class="process-step__num">03</span>
+              <h3 class="process-step__title">Digital handoff and invoice</h3>
+              <p class="process-step__copy">
+                Deliverables ship via Agensi, GitHub, or direct file transfer alongside a commercial invoice under
+                Srinath Nanda Kumar.
+              </p>
+            </div>
+          </div>
+
+          <div class="ledger-layout">
+            <div class="ledger-aside" data-reveal>
+              <p class="chapter__kicker">Business verification ledger</p>
+              <h3 class="ledger-aside__title">Independent entity <em>details.</em></h3>
+              <p class="ledger-aside__copy">
+                Operating as an independent sole trader and freelancer in India under my personal legal name, focused
+                on downloadable AI agent skills, local media QA tools, n8n automation templates, and technical website
+                crawlability audits.
+              </p>
+            </div>
+
+            <dl class="ledger-card" data-reveal>
+              <div class="ledger-row">
+                <dt>Legal business name</dt>
+                <dd>Srinath Nanda Kumar</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Business structure</dt>
+                <dd>Sole trader / freelancer (resident individual, India PAN)</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Operating location</dt>
+                <dd>Navi Mumbai, Maharashtra, India</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Main business activities</dt>
+                <dd>
+                  Building and selling downloadable AI agent skills and local video QA utilities, n8n and multi-model
+                  workflow automation templates, and written technical AI search and website crawlability audits for
+                  international clients.
+                </dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Delivery method</dt>
+                <dd>Remote electronic delivery via Agensi marketplace, GitHub repository access, or direct file transfer.</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Pricing structure</dt>
+                <dd>Fixed-fee downloadable digital products, template packages, or scoped written technical audits quoted upfront.</dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Invoicing and settlement</dt>
+                <dd>
+                  Commercial invoices issued under Srinath Nanda Kumar for international bank transfers (USD, EUR, GBP,
+                  AUD, CAD) and marketplace creator payouts settled to INR.
+                </dd>
+              </div>
+              <div class="ledger-row">
+                <dt>Business email</dt>
+                <dd><a href="mailto:srinathnandakumar91@gmail.com" data-interactive="true">srinathnandakumar91@gmail.com</a></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 04: Direct Contact & Public Channels (Deep Obsidian) -->
+      <section class="chapter chapter--dark close-chapter" id="contact" data-theme-chapter="dark" aria-labelledby="contact-heading">
+        <div class="chapter__inner">
+          <div class="close-hero" data-reveal>
+            <p class="chapter__kicker">Direct contact</p>
+            <h2 class="close-title" id="contact-heading">
+              Need a workflow built or a site <em>audited?</em>
+            </h2>
+            <div class="close-email-row">
+              <a
+                href="mailto:srinathnandakumar91@gmail.com"
+                class="close-email-link"
+                data-interactive="true"
+              >srinathnandakumar91@gmail.com</a>
+              <div class="close-btns">
+                <a href="mailto:srinathnandakumar91@gmail.com" class="btn-teal-dark" data-interactive="true">Email a brief</a>
+                <button type="button" class="btn-ghost-dark" id="copy-email-btn" data-interactive="true">Copy email</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="channels-grid" data-reveal>
+            <a
+              href="https://www.agensi.io/creators/srinath-nanda-kumar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-card"
+              data-interactive="true"
+            >
+              <span class="channel-card__top">
+                <span class="channel-card__name">Agensi</span>
+                <span class="channel-card__handle">Creator storefront</span>
+              </span>
+              <span class="channel-card__role">Live Motion Preflight QA listing and downloadable AI agent skills.</span>
+            </a>
+
+            <a
+              href="https://github.com/Shk2005"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-card"
+              data-interactive="true"
+            >
+              <span class="channel-card__top">
+                <span class="channel-card__name">GitHub</span>
+                <span class="channel-card__handle">github.com/Shk2005</span>
+              </span>
+              <span class="channel-card__role">Open-source Python, FFmpeg, and deterministic local video tooling.</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/srinath-nanda-kumar-3045a228a/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-card"
+              data-interactive="true"
+            >
+              <span class="channel-card__top">
+                <span class="channel-card__name">LinkedIn</span>
+                <span class="channel-card__handle">Srinath Nanda Kumar</span>
+              </span>
+              <span class="channel-card__role">Plain-English AI systems, QA breakdowns, and workflow teardowns.</span>
+            </a>
+          </div>
+
+          <footer class="site-footer">
+            <span>Srinath Nanda Kumar · Independent sole trader · Navi Mumbai, Maharashtra, India</span>
+            <span class="site-footer__links">
+              <a href="mailto:srinathnandakumar91@gmail.com" data-interactive="true">srinathnandakumar91@gmail.com</a>
+              <a href="https://shk2005.github.io/" data-interactive="true">Studio home</a>
+            </span>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const header = document.getElementById('site-header');
+        const brandImg = document.getElementById('brand-mark-img');
+        const progressBar = document.getElementById('scroll-progress-bar');
+        const clockEl = document.getElementById('live-clock');
+        const reticle = document.getElementById('pointer-reticle');
+        const dossierPlate = document.getElementById('dossier-plate');
+        const copyBtn = document.getElementById('copy-email-btn');
+
+        // Live Navi Mumbai IST clock
+        function updateClock() {
+          if (!clockEl) return;
+          try {
+            const fmt = new Intl.DateTimeFormat('en-IN', {
+              timeZone: 'Asia/Kolkata',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false,
+            });
+            clockEl.textContent = 'Navi Mumbai · ' + fmt.format(new Date()) + ' IST';
+          } catch (_) {
+            clockEl.textContent = 'Navi Mumbai · IST';
+          }
+        }
+        updateClock();
+        window.setInterval(updateClock, 30000);
+
+        // Adaptive header polarity and calibrated scroll progress bar
+        const chapters = Array.from(document.querySelectorAll('[data-theme-chapter]'));
+        function syncScrollChrome() {
+          const y = window.scrollY || 0;
+          if (header) {
+            header.classList.toggle('is-scrolled', y > 18);
+          }
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const ratio = Math.min(1, Math.max(0, y / maxScroll));
+          if (progressBar) {
+            progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+          }
+
+          const probeY = y + 64;
+          let activeTheme = 'light';
+          for (const sec of chapters) {
+            const top = sec.offsetTop;
+            const bottom = top + sec.offsetHeight;
+            if (probeY >= top && probeY < bottom) {
+              activeTheme = sec.getAttribute('data-theme-chapter') || 'light';
+              break;
+            }
+          }
+          const isDark = activeTheme === 'dark';
+          if (header) {
+            header.classList.toggle('is-dark', isDark);
+          }
+          if (brandImg) {
+            const targetSrc = isDark ? '../assets/logo-mark-dark.svg' : '../assets/logo-mark-light.svg';
+            if (brandImg.getAttribute('src') !== targetSrc) {
+              brandImg.setAttribute('src', targetSrc);
+            }
+          }
+        }
+        syncScrollChrome();
+        window.addEventListener('scroll', syncScrollChrome, { passive: true });
+        window.addEventListener('resize', syncScrollChrome, { passive: true });
+
+        // Interactive Hero Deliverable Dossier tabs (synced with left 01/02/03 pillars)
+        const triggers = Array.from(document.querySelectorAll('[data-dossier-target]'));
+        const panels = Array.from(document.querySelectorAll('[data-dossier-panel]'));
+        function selectDossier(key) {
+          for (const btn of triggers) {
+            btn.setAttribute('aria-selected', String(btn.getAttribute('data-dossier-target') === key));
+          }
+          for (const panel of panels) {
+            const match = panel.getAttribute('data-dossier-panel') === key;
+            panel.hidden = !match;
+          }
+        }
+        for (const btn of triggers) {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-dossier-target');
+            if (key) selectDossier(key);
+          });
+        }
+
+        // Subtle spotlight tracking on the Obsidian Dossier Plate
+        if (dossierPlate && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+          dossierPlate.addEventListener('pointermove', (e) => {
+            const rect = dossierPlate.getBoundingClientRect();
+            const px = ((e.clientX - rect.left) / rect.width) * 100;
+            const py = ((e.clientY - rect.top) / rect.height) * 100;
+            dossierPlate.style.setProperty('--mx', px.toFixed(1) + '%');
+            dossierPlate.style.setProperty('--my', py.toFixed(1) + '%');
+          });
+        }
+
+        // Subtle custom pointer reticle on desktop
+        if (reticle && !reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+          window.addEventListener('pointermove', (e) => {
+            reticle.style.transform = 'translate3d(' + e.clientX + 'px, ' + e.clientY + 'px, 0)';
+            reticle.classList.add('is-visible');
+            const interactive = e.target && e.target.closest && e.target.closest('[data-interactive="true"], a, button');
+            reticle.classList.toggle('is-interactive', Boolean(interactive));
+          }, { passive: true });
+          document.addEventListener('pointerleave', () => reticle.classList.remove('is-visible'));
+        }
+
+        // Progressive scroll reveal (elements stay visible if JS fails or reduced motion is on)
+        if (!reducedMotion && 'IntersectionObserver' in window) {
+          const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
+          document.documentElement.classList.add('js-animate');
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  io.unobserve(entry.target);
+                }
+              }
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+          );
+          for (const node of revealNodes) {
+            const rect = node.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96) {
+              node.classList.add('is-revealed');
+            } else {
+              io.observe(node);
+            }
+          }
+        }
+
+        // One-click email copy
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            const email = 'srinathnandakumar91@gmail.com';
+            try {
+              await navigator.clipboard.writeText(email);
+              copyBtn.textContent = 'Email copied';
+              window.setTimeout(() => {
+                copyBtn.textContent = 'Copy email';
+              }, 2200);
+            } catch (_) {
+              window.location.href = 'mailto:' + email;
+            }
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
