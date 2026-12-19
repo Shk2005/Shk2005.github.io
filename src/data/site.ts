@@ -80,7 +80,7 @@ export const PROFILE = {
     agensiStorefront: 'https://www.agensi.io/creators/srinath-nanda-kumar',
     motionPreflightGithub: 'https://github.com/Shk2005/motion-preflight-qa',
     motionPreflightAgensi:
-      'https://www.agensi.io/skills/motion-preflight-qa-reels-safe-area-ffmpeg-video-audit',
+      'https://www.agensi.io/skills/motion-preflight-qa-reels-safe-area-and-ffmpeg-audit',
   },
 } as const;
 
