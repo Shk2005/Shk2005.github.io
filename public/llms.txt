@@ -1,0 +1,26 @@
+# Srinath Nanda Kumar
+
+> AI Systems & Marketing Builder. Deterministic local AI agent skills on Agensi, open-source Python/FFmpeg QA utilities, workflow automation templates, and technical AI search crawlability diagnostics.
+
+## Core pages
+
+- [Unified Studio and Portfolio](https://shk2005.github.io/): Interactive flagship site, published AI brand films, and complete Agensi skills directory.
+- [Services and Downloads](https://shk2005.github.io/services/): Independent technical services, downloadable AI agent skills catalog, n8n automation templates, and crawlability audit scope.
+
+## AI agent skills (Agensi and GitHub)
+
+- [Motion Preflight QA (Free, Live)](https://www.agensi.io/skills/motion-preflight-qa-reels-safe-area-and-ffmpeg-audit): 8-gate FFmpeg video audit, 6-frame Reels/TikTok/Shorts safe-zone contact sheets, and -14.0 LUFS mastering.
+- [Code Motion Studio (Free, Live on GitHub)](https://github.com/Shk2005/code-motion-studio): Deterministic 60fps HTML-to-MP4 engine with storyboard sign-off and multi-worker broadcast rendering.
+- [Crawl Gate ($19, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): 8-bot AI search HTTP/WAF diff, raw vs rendered DOM visibility check, Next.js and Cloudflare patch compiler, HTML proof card, and CI gate.
+- [Ship Gate ($15, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): Coding-agent Stop Hook, scope and protected-path guard, 4-language test-tamper scanner, isolated worktree revert-to-red checker, and SHA-256 PR receipts.
+- [Builder Reliability Pack ($29 bundle, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): Ship Gate + Crawl Gate paired with a unified run_preflight.py orchestrator.
+- [Carousel Motion Forge ($24, 17 Styles, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): 17 WCAG-verified carousel styles across 5 design families (Structural/Grid, Editorial/Print, Tactile/Anti-AI Scrapbook, Bold/High-Contrast, and Dark Mode Glassmorphism) plus 9:16 animated Reels and hook auditor.
+- [Motion DNA Studio ($19, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): 16 WCAG-audited brand motion systems, contrast auto-fix, 6-axis multi-client distance checks, and interactive HTML styleboards.
+- [Beat-Sync Motion Engine ($29, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): BPM and SRT/Whisper frame compiler, 10 CC0 48 kHz WAV SFX, -14 LUFS voiceover-ducked mixer, and dual-format 16:9 + 9:16 scaffolder.
+
+## Official profiles
+
+- [Agensi Creator Storefront](https://www.agensi.io/creators/srinath-nanda-kumar)
+- [GitHub (@Shk2005)](https://github.com/Shk2005)
+- [LinkedIn](https://www.linkedin.com/in/srinath-nanda-kumar-3045a228a/)
+- [Instagram (@srinathnkk)](https://www.instagram.com/srinathnkk/)

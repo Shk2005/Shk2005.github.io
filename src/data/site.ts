@@ -37,9 +37,10 @@ export interface CreatorSkill {
   id: string;
   name: string;
   role: string;
-  status: 'live' | 'upcoming';
+  status: 'live' | 'ready' | 'upcoming';
   statusLabel: string;
   href?: string;
+  primaryLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
 }
@@ -356,7 +357,8 @@ export const SYSTEM_LAYERS: SystemLayer[] = [
 ];
 
 /**
- * Only Motion Preflight QA is publicly launched today; the other four remain honest upcoming builds.
+ * Full Agensi.io skill catalog: open-source Motion Preflight QA live today plus six newly packaged
+ * deterministic skills across developer reliability, AI search crawlability, motion systems, and 17-style carousels.
  */
 export const AGENSI_SKILLS: CreatorSkill[] = [
   {
@@ -364,38 +366,65 @@ export const AGENSI_SKILLS: CreatorSkill[] = [
     name: 'Motion Preflight QA',
     role: '8-gate FFmpeg video QA, 6-frame safe-zone contact sheets, and -14.0 LUFS mastering.',
     status: 'live',
-    statusLabel: 'Live open-source',
+    statusLabel: 'Live open-source · Free',
     href: PROFILE.links.motionPreflightGithub,
+    primaryLabel: 'GitHub',
     secondaryHref: PROFILE.links.motionPreflightAgensi,
     secondaryLabel: 'Agensi',
   },
   {
-    id: 'motion-dna-studio',
-    name: 'Motion DNA Studio',
-    role: 'Structured motion design systems for repeatable brand animation kits.',
-    status: 'upcoming',
-    statusLabel: 'Coming soon',
+    id: 'crawl-gate',
+    name: 'Crawl Gate',
+    role: '8-bot AI search HTTP/WAF diff, raw vs rendered DOM visibility check, Next.js and Cloudflare fix compiler, HTML proof cards, and CI gate.',
+    status: 'ready',
+    statusLabel: 'Agensi catalog · $19',
+    href: PROFILE.links.agensiStorefront,
+    primaryLabel: 'Agensi',
+  },
+  {
+    id: 'ship-gate',
+    name: 'Ship Gate',
+    role: 'Deterministic coding-agent Stop Hook, diff scope guard, 4-language test-tamper scanner, isolated worktree revert-to-red check, and SHA-256 PR receipts.',
+    status: 'ready',
+    statusLabel: 'Agensi catalog · $15',
+    href: PROFILE.links.agensiStorefront,
+    primaryLabel: 'Agensi',
+  },
+  {
+    id: 'builder-reliability-pack',
+    name: 'Builder Reliability Pack',
+    role: 'Ship Gate and Crawl Gate paired in one local Python standard-library bundle with a unified preflight orchestrator.',
+    status: 'ready',
+    statusLabel: 'Agensi bundle · $29',
+    href: PROFILE.links.agensiStorefront,
+    primaryLabel: 'Agensi',
   },
   {
     id: 'carousel-motion-forge',
-    name: 'Carousel Motion Forge',
-    role: 'Editorial slide-to-motion builder for multi-beat social storytelling.',
-    status: 'upcoming',
-    statusLabel: 'Coming soon',
+    name: 'Carousel Motion Forge (17 Styles)',
+    role: 'One JSON brief compiled across 17 WCAG-verified carousel styles (Swiss, Bento, Editorial, Scrapbook, Brutalist, Bauhaus, Native UI, Dark Glass) plus 9:16 animated Reels and hook audit.',
+    status: 'ready',
+    statusLabel: 'Agensi catalog · $24',
+    href: PROFILE.links.agensiStorefront,
+    primaryLabel: 'Agensi',
+  },
+  {
+    id: 'motion-dna-studio',
+    name: 'Motion DNA Studio',
+    role: '16 WCAG-audited brand motion systems, automatic contrast fixing, 6-axis multi-client differentiation checks, and interactive HTML styleboards.',
+    status: 'ready',
+    statusLabel: 'Agensi catalog · $19',
+    href: PROFILE.links.agensiStorefront,
+    primaryLabel: 'Agensi',
   },
   {
     id: 'beat-sync-motion-engine',
     name: 'Beat-Sync Motion Engine',
-    role: 'Timing engine that aligns visual cuts and typography hits to audio cadence.',
-    status: 'upcoming',
-    statusLabel: 'Coming soon',
-  },
-  {
-    id: 'kineticcraft-pro-suite',
-    name: 'KineticCraft Pro Suite',
-    role: 'Production workflow bundle for kinetic typography and high-retention hooks.',
-    status: 'upcoming',
-    statusLabel: 'Coming soon',
+    role: 'BPM and SRT/Whisper frame compiler, 10 pure-Python CC0 48 kHz WAV SFX, -14 LUFS voiceover-ducked mixer, and dual-format 16:9 + 9:16 scaffolder.',
+    status: 'ready',
+    statusLabel: 'Agensi catalog · $29',
+    href: PROFILE.links.agensiStorefront,
+    primaryLabel: 'Agensi',
   },
 ];
 
@@ -441,9 +470,9 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
   {
     id: 'agensi',
     name: 'Agensi',
-    handle: 'Creator profile',
-    role: 'Live Motion Preflight QA skill and upcoming builds',
+    handle: 'Creator storefront',
+    role: '7 deterministic local AI agent skills across reliability, crawlability, motion, and 17-style carousels',
     href: PROFILE.links.agensiStorefront,
-    keywords: ['agensi', 'skills', 'storefront', 'motion'],
+    keywords: ['agensi', 'skills', 'storefront', 'motion', 'crawl-gate', 'ship-gate', 'carousel'],
   },
 ];

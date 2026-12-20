@@ -222,15 +222,17 @@ export function renderFlagshipApp(baseUrl: string): string {
   ).join('');
 
   const agensiHtml = AGENSI_SKILLS.map((skill, idx) => {
-    const isLive = skill.status === 'live' && Boolean(skill.href);
-    const nameHtml = isLive
+    const isLinked = (skill.status === 'live' || skill.status === 'ready') && Boolean(skill.href);
+    const isLive = skill.status === 'live';
+    const numStr = String(idx + 1).padStart(2, '0');
+    const nameHtml = isLinked
       ? `<a href="${skill.href}" target="_blank" rel="noopener noreferrer" class="agensi-dark-row__name" data-interactive="true">${skill.name}</a>`
       : `<span class="agensi-dark-row__name is-muted">${skill.name}</span>`;
 
-    const rightHtml = isLive
+    const rightHtml = isLinked
       ? `
-          <span class="agensi-dark-row__badge is-live">${skill.statusLabel}</span>
-          <a href="${skill.href}" target="_blank" rel="noopener noreferrer" class="agensi-dark-row__link" data-interactive="true">GitHub</a>
+          <span class="agensi-dark-row__badge ${isLive ? 'is-live' : 'is-upcoming'}">${skill.statusLabel}</span>
+          <a href="${skill.href}" target="_blank" rel="noopener noreferrer" class="agensi-dark-row__link" data-interactive="true">${skill.primaryLabel ?? 'GitHub'}</a>
           ${
             skill.secondaryHref
               ? `<a href="${skill.secondaryHref}" target="_blank" rel="noopener noreferrer" class="agensi-dark-row__link" data-interactive="true">${skill.secondaryLabel ?? 'Agensi'}</a>`
@@ -240,8 +242,8 @@ export function renderFlagshipApp(baseUrl: string): string {
       : `<span class="agensi-dark-row__badge is-upcoming">${skill.statusLabel}</span>`;
 
     return `
-      <div class="agensi-dark-row${isLive ? '' : ' is-upcoming'}" data-stagger-item>
-        <span class="agensi-dark-row__num">0${idx + 1}</span>
+      <div class="agensi-dark-row${isLinked ? '' : ' is-upcoming'}" data-stagger-item>
+        <span class="agensi-dark-row__num">${numStr}</span>
         ${nameHtml}
         <span class="agensi-dark-row__role">${skill.role}</span>
         <span class="agensi-dark-row__right">${rightHtml}</span>
@@ -253,7 +255,7 @@ export function renderFlagshipApp(baseUrl: string): string {
     ? ADDITIONAL_REPOS.map(
         (repo, idx) => `
           <div class="agensi-dark-row" data-stagger-item>
-            <span class="agensi-dark-row__num">0${AGENSI_SKILLS.length + idx + 1}</span>
+            <span class="agensi-dark-row__num">${String(AGENSI_SKILLS.length + idx + 1).padStart(2, '0')}</span>
             <a href="${repo.href}" target="_blank" rel="noopener noreferrer" class="agensi-dark-row__name" data-interactive="true">${repo.name}</a>
             <span class="agensi-dark-row__role">${repo.summary}</span>
             <span class="agensi-dark-row__right">
@@ -517,7 +519,7 @@ export function renderFlagshipApp(baseUrl: string): string {
             <div class="agensi-dark-head">
               <div>
                 <p class="chapter__kicker">Skills and open-source tools</p>
-                <h3 class="agensi-dark-title">Live build and upcoming <em>releases.</em></h3>
+                <h3 class="agensi-dark-title">Agensi catalog and open-source <em>releases.</em></h3>
               </div>
               <a href="${PROFILE.links.agensiStorefront}" target="_blank" rel="noopener noreferrer" class="btn-ghost-dark" data-interactive="true">Visit Agensi profile</a>
             </div>
