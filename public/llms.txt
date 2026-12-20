@@ -16,7 +16,7 @@
 - [Builder Reliability Pack ($29 bundle, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): Ship Gate + Crawl Gate paired with a unified run_preflight.py orchestrator.
 - [Carousel Motion Forge ($24, 17 Styles, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): 17 WCAG-verified carousel styles across 5 design families (Structural/Grid, Editorial/Print, Tactile/Anti-AI Scrapbook, Bold/High-Contrast, and Dark Mode Glassmorphism) plus 9:16 animated Reels and hook auditor.
 - [Motion DNA Studio ($19, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): 16 WCAG-audited brand motion systems, contrast auto-fix, 6-axis multi-client distance checks, and interactive HTML styleboards.
-- [Beat-Sync Motion Engine ($29, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): BPM and SRT/Whisper frame compiler, 10 CC0 48 kHz WAV SFX, -14 LUFS voiceover-ducked mixer, and dual-format 16:9 + 9:16 scaffolder.
+- [Beat-Sync Motion Engine ($29, Agensi)](https://www.agensi.io/creators/srinath-nanda-kumar): BPM and SRT/Whisper frame compiler, real online SFX intake and CREDITS.md license QC (Mixkit, Freesound CC0, Pixabay, ElevenLabs SFX), -14 LUFS voiceover-ducked mixer, and dual-format 16:9 + 9:16 scaffolder.
 
 ## Official profiles
 

@@ -420,7 +420,7 @@ export const AGENSI_SKILLS: CreatorSkill[] = [
   {
     id: 'beat-sync-motion-engine',
     name: 'Beat-Sync Motion Engine',
-    role: 'BPM and SRT/Whisper frame compiler, 10 pure-Python CC0 48 kHz WAV SFX, -14 LUFS voiceover-ducked mixer, and dual-format 16:9 + 9:16 scaffolder.',
+    role: 'BPM and SRT/Whisper frame compiler, real online SFX intake and CREDITS.md license QC (Mixkit, Freesound CC0, Pixabay, ElevenLabs SFX), -14 LUFS voiceover-ducked mixer, and dual-format 16:9 + 9:16 scaffolder.',
     status: 'ready',
     statusLabel: 'Agensi catalog · $29',
     href: PROFILE.links.agensiStorefront,
